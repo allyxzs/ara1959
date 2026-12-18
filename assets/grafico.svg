@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="sans-serif">
+<rect width="760" height="360" fill="#0b0f17"/>
+<text x="36" y="44" font-size="24" font-weight="bold" fill="#e8edf5">ara1959 · Plant-Based Protein Planner</text>
+<text x="36" y="76" font-size="15" fill="#9fb0c7">Lentils cooked</text>
+<rect x="36" y="84" width="430.0" height="20" rx="10" fill="#f87171"/>
+<text x="478.0" y="100" font-size="15" font-weight="bold" fill="#e8edf5">22.5 g</text>
+<text x="36" y="130" font-size="15" fill="#9fb0c7">Tofu</text>
+<rect x="36" y="138" width="229.3" height="20" rx="10" fill="#f87171"/>
+<text x="277.3" y="154" font-size="15" font-weight="bold" fill="#e8edf5">12 g</text>
+<text x="36" y="184" font-size="15" fill="#9fb0c7">Quinoa cooked</text>
+<rect x="36" y="192" width="168.2" height="20" rx="10" fill="#f87171"/>
+<text x="216.2" y="208" font-size="15" font-weight="bold" fill="#e8edf5">8.8 g</text>
+<text x="36" y="238" font-size="15" fill="#9fb0c7">Peanut butter</text>
+<rect x="36" y="246" width="152.9" height="20" rx="10" fill="#f87171"/>
+<text x="200.9" y="262" font-size="15" font-weight="bold" fill="#e8edf5">8 g</text>
+<text x="36" y="292" font-size="15" fill="#9fb0c7">Edamame</text>
+<rect x="36" y="300" width="210.2" height="20" rx="10" fill="#f87171"/>
+<text x="258.2" y="316" font-size="15" font-weight="bold" fill="#e8edf5">11 g</text>
+</svg>
