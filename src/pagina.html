@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ara1959 · Plant-Based Protein Planner</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#0b0f17;color:#e8edf5;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(900px 500px at 85% -10%,#f8717133,transparent 60%),radial-gradient(700px 420px at -10% 110%,#f8717122,transparent 60%);pointer-events:none}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 48px;position:relative}
+header{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:space-between}
+.badge{display:inline-block;padding:5px 14px;border:1px solid #f87171;color:#f87171;border-radius:999px;font-weight:700;letter-spacing:.08em;font-size:13px}
+h1{font-size:clamp(30px,5vw,52px);margin:12px 0 6px;line-height:1.05}
+.slogan{color:#9fb0c7;font-size:clamp(15px,2.4vw,19px);margin:0;max-width:640px}
+.langs{display:flex;gap:8px;flex-wrap:wrap}
+.langs button{background:rgba(255,255,255,.06);color:#9fb0c7;border:1px solid #26344c;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer;backdrop-filter:blur(8px)}
+.langs button.on{background:#f87171;color:#0b0f17;border-color:#f87171}
+.hero{margin:26px 0;padding:26px;border-radius:24px;background:rgba(255,255,255,.045);border:1px solid #26344c;backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.bowlWrap{display:flex;gap:30px;flex-wrap:wrap;align-items:center}
+.bowl{width:280px;height:280px;border-radius:50%;flex:0 0 auto;position:relative;
+background:conic-gradient(#f87171 0 36%,#fb923c 36% 73%,#facc15 73% 87%,#4ade80 87% 100%);
+box-shadow:0 24px 50px rgba(0,0,0,.5),inset 0 0 0 14px rgba(255,255,255,.08)}
+.bowl::after{content:'';position:absolute;inset:34%;border-radius:50%;background:#0e1626;border:2px solid #26344c}
+.heroBig{font-size:clamp(48px,9vw,92px);font-weight:900;color:#f87171;line-height:1}
+.legend{color:#9fb0c7;line-height:2}.legend b{color:#e8edf5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:20px 0}
+.card{background:rgba(255,255,255,.045);border:1px solid #26344c;border-radius:20px;padding:20px;backdrop-filter:blur(12px)}
+.card b{display:block;font-size:40px;color:#f87171;line-height:1}
+.card span{color:#9fb0c7;font-size:13px;text-transform:uppercase;letter-spacing:.07em}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+label{font-weight:700;display:block;margin-bottom:10px}
+textarea{width:100%;min-height:260px;background:#0e1626;color:#dbe7f5;border:1px solid #26344c;border-radius:16px;padding:14px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+pre{background:#0e1626;border:1px solid #26344c;border-radius:16px;padding:14px;overflow:auto;min-height:260px;font-size:13px;margin:0;white-space:pre-wrap;word-break:break-word}
+.run{margin-top:14px;background:#f87171;color:#0b0f17;border:0;border-radius:999px;padding:13px 30px;font-weight:800;font-size:16px;cursor:pointer}
+.note{margin-top:22px;padding:16px 20px;border-left:4px solid #f87171;background:rgba(255,255,255,.04);border-radius:0 16px 16px 0;color:#c6d3e6}
+footer{color:#71839e;margin-top:30px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div><span class="badge">ARA 1959</span><h1 data-i18n="title"></h1><p class="slogan" data-i18n="slogan"></p></div>
+<nav class="langs" aria-label="Language">
+<button data-lang="en">EN</button><button data-lang="pt">PT</button><button data-lang="es">ES</button>
+</nav>
+</header>
+<section class="hero"><div class="bowlWrap"><div class="bowl" aria-hidden="true"></div>
+<div><div class="heroBig"><span id="heroValue">—</span>g</div>
+<p class="legend"><b>36%</b> legume &nbsp;·&nbsp; <b>37%</b> soy<br><b>14%</b> grain &nbsp;·&nbsp; <b>13%</b> nut-seed</p></div></div></section>
+<section class="grid" id="stats"></section>
+<section class="cols">
+<div class="card"><label for="inp" data-i18n="inputLabel"></label><textarea id="inp" spellcheck="false"></textarea>
+<button class="run" id="run" data-i18n="run"></button></div>
+<div class="card"><label data-i18n="resultLabel"></label><pre id="out"></pre></div>
+</section>
+<p class="note" data-i18n="disclaimer"></p>
+<footer data-i18n="footer"></footer>
+</div>
+<script>
+const I18N = {
+ "en": {
+  "title": "Plant-Based Protein Planner",
+  "slogan": "A protein bowl by sections: sources, groups and how they add up to your own target.",
+  "inputLabel": "Foods for the day (JSON)",
+  "run": "Plan the bowl",
+  "resultLabel": "Protein bowl",
+  "disclaimer": "General information only — not medical or individual nutrition advice. Protein needs vary by person; talk to a qualified professional about your own diet. Values come from the labels you enter.",
+  "footer": "ara1959 · local-first · 127.0.0.1:19590 · EN/PT/ES",
+  "error": "Could not run:",
+  "stat1": "Total protein (g)",
+  "stat2": "Foods",
+  "stat3": "Protein groups",
+  "stat4": "Of your target %"
+ },
+ "pt": {
+  "title": "Planejador de Proteína Vegetal",
+  "slogan": "Uma tigela de proteína por seções: fontes, grupos e como somam até a sua meta.",
+  "inputLabel": "Alimentos do dia (JSON)",
+  "run": "Planejar a tigela",
+  "resultLabel": "Tigela de proteína",
+  "disclaimer": "Informação geral apenas — não é conselho médico nem nutricional individual. Necessidades de proteína variam por pessoa; fale com um profissional qualificado sobre a sua dieta. Os valores vêm dos rótulos que você informa.",
+  "footer": "ara1959 · local-first · 127.0.0.1:19590 · EN/PT/ES",
+  "error": "Não foi possível executar:",
+  "stat1": "Proteína total (g)",
+  "stat2": "Alimentos",
+  "stat3": "Grupos de proteína",
+  "stat4": "Da sua meta %"
+ },
+ "es": {
+  "title": "Planificador de Proteína Vegetal",
+  "slogan": "Un bol de proteína por secciones: fuentes, grupos y cómo suman hasta tu meta.",
+  "inputLabel": "Alimentos del día (JSON)",
+  "run": "Planificar el bol",
+  "resultLabel": "Bol de proteína",
+  "disclaimer": "Información general solamente — no es consejo médico ni nutricional individual. Las necesidades de proteína varían por persona; habla con un profesional cualificado sobre tu dieta. Los valores vienen de las etiquetas que ingresas.",
+  "footer": "ara1959 · local-first · 127.0.0.1:19590 · EN/PT/ES",
+  "error": "No se pudo ejecutar:",
+  "stat1": "Proteína total (g)",
+  "stat2": "Alimentos",
+  "stat3": "Grupos de proteína",
+  "stat4": "De tu meta %"
+ }
+};
+const DEMO_INPUT = {
+ "target_protein_g": 60,
+ "foods": [
+  {
+   "name": "Lentils cooked",
+   "grams": 250,
+   "protein_per_100g": 9,
+   "group": "legume"
+  },
+  {
+   "name": "Tofu",
+   "grams": 150,
+   "protein_per_100g": 8,
+   "group": "soy"
+  },
+  {
+   "name": "Quinoa cooked",
+   "grams": 200,
+   "protein_per_100g": 4.4,
+   "group": "grain"
+  },
+  {
+   "name": "Peanut butter",
+   "grams": 32,
+   "protein_per_100g": 25,
+   "group": "nut-seed"
+  },
+  {
+   "name": "Edamame",
+   "grams": 100,
+   "protein_per_100g": 11,
+   "group": "soy"
+  }
+ ]
+};
+const STAT_KEYS = ["total_protein_g", "foods", "groups", "target_pct"];
+let lang = localStorage.getItem('ara1959-lang') || 'en';
+if (!I18N[lang]) lang = 'en';
+let last = null;
+function applyLang() {
+  document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = I18N[lang][el.dataset.i18n] || ''; });
+  document.querySelectorAll('.langs button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+  renderStats();
+}
+function renderStats() {
+  const box = document.getElementById('stats'); box.innerHTML = '';
+  STAT_KEYS.forEach((k, i) => {
+    const d = document.createElement('div'); d.className = 'card';
+    const v = last && last[k] !== undefined ? last[k] : '—';
+    d.innerHTML = '<b></b><span></span>';
+    d.querySelector('b').textContent = v;
+    d.querySelector('span').textContent = I18N[lang]['stat' + (i + 1)] || k;
+    box.appendChild(d);
+  });
+  const hero = document.getElementById('heroValue');
+  if (hero && last) hero.textContent = last[STAT_KEYS[0]] !== undefined ? last[STAT_KEYS[0]] : '—';
+}
+async function run() {
+  const out = document.getElementById('out');
+  try {
+    const body = JSON.parse(document.getElementById('inp').value);
+    const r = await fetch('/api/protein', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+    last = await r.json();
+    out.textContent = JSON.stringify(last, null, 2);
+  } catch (e) { out.textContent = I18N[lang].error + ' ' + e.message; }
+  renderStats();
+}
+document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => {
+  lang = b.dataset.lang; localStorage.setItem('ara1959-lang', lang); applyLang();
+}));
+document.getElementById('run').addEventListener('click', run);
+document.getElementById('inp').value = JSON.stringify(DEMO_INPUT, null, 2);
+applyLang();
+fetch('/api/demo').then(r => r.json()).then(d => { last = d; document.getElementById('out').textContent = JSON.stringify(d, null, 2); renderStats(); });
+</script>
+</body>
+</html>
