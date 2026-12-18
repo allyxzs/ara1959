@@ -1,0 +1,35 @@
+{
+  "target_protein_g": 60,
+  "foods": [
+    {
+      "name": "Lentils cooked",
+      "grams": 250,
+      "protein_per_100g": 9,
+      "group": "legume"
+    },
+    {
+      "name": "Tofu",
+      "grams": 150,
+      "protein_per_100g": 8,
+      "group": "soy"
+    },
+    {
+      "name": "Quinoa cooked",
+      "grams": 200,
+      "protein_per_100g": 4.4,
+      "group": "grain"
+    },
+    {
+      "name": "Peanut butter",
+      "grams": 32,
+      "protein_per_100g": 25,
+      "group": "nut-seed"
+    },
+    {
+      "name": "Edamame",
+      "grams": 100,
+      "protein_per_100g": 11,
+      "group": "soy"
+    }
+  ]
+}
